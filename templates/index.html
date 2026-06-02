@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SleepGuard AI - Solusi Tidur Mahasiswa</title>
+
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}?v=2">
+    <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}?v=2">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="text-center">
+            <i class="bi bi-moon-stars-fill text-info" style="font-size: 5rem;"></i>
+            <h1 class="mt-3 fw-bold">SleepGuard AI</h1>
+            <p class="lead">"Understand Your Sleep, Improve Your Quality of Life."</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="brand-logo-wrapper">
+                    <i class="fas fa-moon main-moon-icon"></i>
+                    <i class="fas fa-star mini-star-1"></i>
+                    <i class="fas fa-star mini-star-2"></i>
+                </div>
+                <span class="navbar-brand-text">SleepGuard AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav nav-pills ms-auto" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active text-white" id="home-tab" data-bs-toggle="pill" data-bs-target="#home">Home</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link text-white" id="about-tab" data-bs-toggle="pill" data-bs-target="#about">About</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link text-white" id="predict-tab" data-bs-toggle="pill" data-bs-target="#predict">Start Predict</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link text-white" id="edu-tab" data-bs-toggle="pill" data-bs-target="#education">Education</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tab-content mt-4" id="pills-tabContent">
+
+        <!-- HOME PAGE CONTENT -->
+        <div class="tab-pane fade container show active" id="home" role="tabpanel">
+            <div class="section-padding">
+                
+                <div class="row justify-content-center mb-4">
+                    <div class="col-12 d-flex justify-content-center">
+                        <div id="star-field" class="moon-container">
+                            <div class="moon">
+                                <div class="face">
+                                    <div class="eyes"></div>
+                                    <div class="mouth"></div>
+                                </div>
+                                <div class="zzz">
+                                    <span>z</span>
+                                    <span>z</span>
+                                    <span>z</span>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="display-4 fw-bold mb-4">Hello, All-Nighters!</h2>
+                        <p class="lead mb-4">
+                            Did you know that good academic performance and daily activities start with quality sleep? SleepGuard AI is here to help you monitor and predict your daily sleep quality using Machine Learning technology. With our user-friendly interface, you can easily input your daily habits and receive personalized insights to improve your sleep patterns. Let's embark on a journey to better sleep and a healthier lifestyle together!
+                        </p>
+                        
+                        <button class="btn btn-info btn-lg px-5 py-3 fw-bold text-dark shadow mb-4" onclick="document.getElementById('predict-tab').click()">
+                            Start Prediction Now
+                        </button>
+                    </div> 
+                </div> 
+
+                <section class="home-additional-info">
+                    <hr class="separator-line">
+                    
+                    <div class="row info-boxes-row">
+                        <div class="col-md-6 mb-4">
+                            <div class="smooth-border-box">
+                                <h3><i class="fas fa-robot"></i> About SleepGuard AI</h3>
+                                <p>
+                                    This application is a hybrid expert system powered by artificial intelligence, utilizing 
+                                    <strong>Random Forest</strong> and <strong>Rule-Based Override</strong> algorithms. It has been trained 
+                                    on a combined dataset of 438 sample data points to provide accurate and preventive sleep quality predictions for college students.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="smooth-border-box">
+                                <h3><i class="fas fa-user-graduate"></i> Developer Profile</h3>
+                                <div class="profile-text-container">
+                                    <div class="profile-line"><strong>Name:</strong> Nelpi Juniati Saragih</div>
+                                    <div class="profile-line"><strong>Student ID (NPM):</strong> 50422027</div>
+                                    <div class="profile-line"><strong>Major:</strong> Informatics</div>
+                                    <div class="profile-line"><strong>University:</strong> Gunadarma University</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER SOSIAL MEDIA SEBAGAI SEKAT AKHIR TAB HOME -->
+                    <div class="global-social-media-container text-center">
+                        <h4>Connect with Me:</h4>
+                        <div class="large-social-icons">
+                            <a href="https://www.linkedin.com/in/nelpi-juniati-saragih-48928a251?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="giant-icon linkedin" title="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/junee.o_o?igsh=M3ZtbHYxN3Bmcmxu" target="_blank" class="giant-icon instagram" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://github.com/Nelpi2306" target="_blank" class="giant-icon github" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="mailto:nelpijuniati@gmail.com" class="giant-icon email" title="Official Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>    
+
+            </div>
+        </div>        
+
+        <!-- ABOUT PAGE CONTENT -->
+        <div class="tab-pane fade container" id="about" role="tabpanel">
+            <div class="about-page-container">
+                
+                <div class="row about-main-row">
+                    <div class="col-md-6 mb-4">
+                        <div class="about-smooth-card">
+                            <h3><i class="fas fa-info-circle"></i> About the System</h3>
+                            <p>
+                                <strong>SleepGuard AI</strong> leverages the power of Machine Learning through the 
+                                <strong>Random Forest</strong> algorithm to analyze and recognize daily behavioral patterns. 
+                                By evaluating inputs such as sleep duration, physical activities, stress levels, and caffeine intake, 
+                                the model accurately classifies your sleep health into three categories: 
+                                <span class="badge badge-good">Good</span>, <span class="badge badge-fair">Fair</span>, or <span class="badge badge-poor">Poor</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="about-smooth-card">
+                            <h3><i class="fas fa-star"></i> Key Benefits</h3>
+                            <div class="benefits-list">
+                                <div class="benefit-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span><strong>Self-Evaluation Instrument:</strong> Provides a quick, data-driven check-up on your current sleep quality.</span>
+                                </div>
+                                <div class="benefit-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span><strong>Habit Tracker Accent:</strong> Identifies the negative impact of excessive caffeine consumption or high stress on your rest.</span>
+                                </div>
+                                <div class="benefit-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span><strong>Health Awareness Trigger:</strong> Acts as an early warning system to encourage healthier daily lifestyle modifications.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-smooth-card workflow-section text-center mb-4">
+                    <h3><i class="fas fa-project-diagram"></i> How It Works (Step-by-Step)</h3>
+                    <p class="workflow-subtitle">Follow these simple steps to analyze your sleep quality profile</p>
+                    
+                    <div class="workflow-flow-container">
+                        <div class="workflow-step">
+                            <div class="step-icon-circle"><i class="fas fa-edit"></i></div>
+                            <h5>1. Complete the Quiz</h5>
+                            <p>Input your daily metrics such as age, sleep hours, stress level, and lifestyle habits.</p>
+                        </div>
+                        
+                        <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+                        
+                        <div class="workflow-step">
+                            <div class="step-icon-circle"><i class="fas fa-brain"></i></div>
+                            <h5>2. AI Processing</h5>
+                            <p>The trained Random Forest model reads the statistical splitting thresholds of your data.</p>
+                        </div>
+                        
+                        <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+                        
+                        <div class="workflow-step">
+                            <div class="step-icon-circle"><i class="fas fa-poll-h"></i></div>
+                            <h5>3. Results & Solutions</h5>
+                            <p>Get instant accurate classification status along with hybrid rule-based recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="medical-disclaimer-alert">
+                    <div class="disclaimer-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="disclaimer-text">
+                        <h5>⚠️ Medical Disclaimer:</h5>
+                        <p>
+                            This system is built for educational and early screening purposes using Machine Learning algorithms 
+                            based on daily activity data. This website is <strong>NOT</strong> a clinical diagnostic tool 
+                            and cannot replace the role, consultation, examination, or diagnosis of a sleep specialist 
+                            or medical professional.
+                        </p>
+                    </div>
+                </div>
+
+            </div>           
+        </div>  
+
+        <!-- TAB PREDICT CONTENT -->
+        <div class="tab-pane fade container" id="predict" role="tabpanel">
+            <div class="section-padding">
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        
+                        <div class="sleep-form-card shadow-lg mb-4">
+                            <h3 class="text-center mb-4 form-main-title">
+                                <i class="bi bi-clipboard2-pulse-fill"></i> Sleep Analysis Form
+                            </h3>
+
+                            <form action="/predict" method="post" id="sleepForm">
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Gender</label>
+                                        <select name="gender" class="form-select custom-input-field">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Age</label>
+                                        <input type="number" name="age" class="form-control custom-input-field" placeholder="Example: 21" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Occupation</label>
+                                        <select name="occupation" class="form-select custom-input-field">
+                                            <option value="Student">Student</option>
+                                            <option value="Teacher">Teacher</option>
+                                            <option value="Engineer">Others</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Sleep Duration (Hours)</label>
+                                        <input type="number" step="0.1" name="sleep_duration" class="form-control custom-input-field" placeholder="Example: 7.5" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Physical Activity (Min/Day)</label>
+                                        <input type="number" name="activity" class="form-control custom-input-field" placeholder="Example: 30" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Stress Level (1-10)</label>
+                                        <input type="range" name="stress" class="form-range custom-range-slider" min="1" max="10" step="1" oninput="this.nextElementSibling.value = this.value">
+                                        <output class="badge bg-info stress-output-badge">5</output>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">BMI Category ➡️ <a href="https://www.halodoc.com/bmi-calculator/" target="_blank" class="text-info text-decoration-none bmi-link">Check</a></label>
+                                        <select name="bmi" class="form-select custom-input-field">
+                                            <option value="Normal">Normal</option>
+                                            <option value="Overweight">Overweight</option>
+                                            <option value="Obese">Obese</option>
+                                            <option value="Underweight">Underweight</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Daily Step Count</label>
+                                        <input type="number" name="steps" class="form-control custom-input-field" placeholder="Example: 6000" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Sleep Disorder</label>
+                                        <select name="disorder" class="form-select custom-input-field">
+                                            <option value="None">None</option>
+                                            <option value="Insomnia">Insomnia</option>
+                                            <option value="Sleep Apnea">Sleep Apnea</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Blood Pressure (Optional)</label>
+                                        <input type="text" name="blood_pressure" class="form-control custom-input-field" placeholder="120/80">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Heart Rate (Optional)</label>
+                                        <input type="number" name="heart_rate" class="form-control custom-input-field" placeholder="BPM">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label custom-form-label">Caffeine (Cups)</label>
+                                        <input type="number" name="caffeine" class="form-control custom-input-field" placeholder="Cup/Day" required>
+                                    </div>
+
+                                    <div class="col-12 text-center mt-5">
+                                        <button type="submit" class="btn btn-info btn-lg px-5 fw-bold submit-analyze-btn">
+                                            <i class="bi bi-cpu"></i> Analyze Sleep Quality
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div> 
+                        
+                        {% if prediction_text and prediction_text|length > 0 %}
+                        <div id="resultAnchor" class="mt-4 mb-4 p-4 rounded-4 border-start border-5 {% if 'GOOD' in prediction_text.upper() or 'BAIK' in prediction_text.upper() %}bg-success-subtle border-success text-dark{% elif 'FAIR' in prediction_text.upper() or 'CUKUP' in prediction_text.upper() or 'ENOUGH' in prediction_text.upper() %}bg-warning-subtle border-warning text-dark{% else %}bg-danger-subtle border-danger text-dark{% endif %} shadow-lg animate__animated animate__fadeIn">
+                            
+                            <h3 class="fw-bold">
+                                <i class="bi bi-activity"></i> 
+                                {% if 'GOOD' in prediction_text.upper() or 'BAIK' in prediction_text.upper() %}
+                                    Prediction Status: GOOD
+                                {% elif 'FAIR' in prediction_text.upper() or 'CUKUP' in prediction_text.upper() or 'ENOUGH' in prediction_text.upper() %}
+                                    Prediction Status: ENOUGH
+                                {% else %}
+                                    Prediction Status: BAD
+                                {% endif %}
+                            </h3>
+                            <hr>
+                            
+                            {% if 'BAD' in prediction_text.upper() or 'BURUK' in prediction_text.upper() %}
+                                <p><strong>Evaluation:</strong> Your sleep quality is in the danger zone.</p>
+                                <p><strong>Advice:</strong> Reduce gadget use 1 hour before bed, avoid coffee after 4 pm, and try breathing relaxation techniques.</p>
+                            {% elif 'FAIR' in prediction_text.upper() or 'CUKUP' in prediction_text.upper() or 'ENOUGH' in prediction_text.upper() %}
+                                <p><strong>Evaluation:</strong> Fine! Your sleep quality is adequate but not optimal for cognitive recovery.</p>
+                                <p><strong>Advice:</strong> Try to be more consistent with your sleep schedule each night and reduce intense activities before bedtime.</p>
+                            {% else %}
+                                <p><strong>Evaluation:</strong> Great! Your sleep quality is excellent.</p>
+                                <p><strong>Commitment:</strong> "I am committed to maintaining this pattern for a healthier future."</p>
+                                <p><small>Tips: Keep your bedroom cool and dimly lit. Avoid caffeine, alcohol, or heavy meals close to bedtime.</small></p>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+
+
+                        <div class="standalone-medical-disclaimer shadow-sm">
+                            <div class="smd-icon-wrap">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="smd-text-wrap">
+                                <h6>Medical Disclaimer:</h6>
+                                <p>This AI system is for educational and early screening purposes only. It is NOT a clinical diagnostic tool and cannot replace professional medical consultation or diagnosis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- EDUCATION PAGE CONTENT -->
+        <div class="tab-pane fade container" id="education" role="tabpanel">
+            <div class="section-padding">
+                
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-info education-main-title">
+                        <i class="bi bi-book-half"></i> Sleep Literacy & Science Education
+                    </h2>
+                    <p class="text-muted education-subtitle">Discover evidence-based medical research regarding sleep hygiene, mental health, and academic success.</p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="edu-premium-card h-100 shadow-sm">
+                            <div class="card-icon-header nsf-theme">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="card-body-content">
+                                <h5>Sleep & Academic Performance</h5>
+                                <p class="institution-tag">National Sleep Foundation (NSF)</p>
+                                <p class="edu-description">
+                                    Maintaining 7 to 9 hours of high-quality sleep nightly is vital for college students. During deep sleep cycles, the brain consolidates newly acquired information, strengthens neural networks, and clears cognitive waste, directly enhancing memory retention, sharp focus, and overall academic excellence.
+                                </p>
+                            </div>
+                            <div class="card-footer-action">
+                                <a href="https://www.thensf.org" target="_blank" class="btn-visit-link">
+                                    Read Article <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="edu-premium-card h-100 shadow-sm">
+                            <div class="card-icon-header who-theme">
+                                <i class="fas fa-shield-virus"></i>
+                            </div>
+                            <div class="card-body-content">
+                                <h5>Chronic Sleep Deprivation Risks</h5>
+                                <p class="institution-tag">World Health Organization (WHO)</p>
+                                <p class="edu-description">
+                                    Severe and continuous lack of sleep directly suppresses the immune system's baseline function, leaving the body highly vulnerable to infectious antigens. Furthermore, long-term sleep deprivation is a proven primary risk factor for developing Non-Communicable Diseases (NCDs) such as cardiovascular disorders and diabetes.
+                                </p>
+                            </div>
+                            <div class="card-footer-action">
+                                <a href="https://www.who.int" target="_blank" class="btn-visit-link">
+                                    Read Article <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="edu-premium-card h-100 shadow-sm">
+                            <div class="card-icon-header harvard-theme">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="card-body-content">
+                                <h5>Blue Light & Melatonin Suppression</h5>
+                                <p class="institution-tag">Harvard Health Publishing</p>
+                                <p class="edu-description">
+                                    Exposing your eyes to the short-wavelength blue light emitted by smartphone screens right before bedtime tricks the pineal gland into halting melatonin production. This hormonal delay disrupts your biological internal clock (circadian rhythm), making it significantly harder to fall asleep naturally.
+                                </p>
+                            </div>
+                            <div class="card-footer-action">
+                                <a href="https://www.health.harvard.edu" target="_blank" class="btn-visit-link">
+                                    Read Article <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="edu-premium-card h-100 shadow-sm">
+                            <div class="card-icon-header hopkins-theme">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="card-body-content">
+                                <h5>The Hidden Hazards of Oversleeping</h5>
+                                <p class="institution-tag">Johns Hopkins Medicine</p>
+                                <p class="edu-description">
+                                    While under-sleeping is risky, consistently oversleeping (sleeping more than 9 hours for young adults) is equally hazardous. Oversleeping disrupts internal serotonin neurotransmitter levels, frequently triggering persistent morning lethargy, physical fatigue, chronic headaches, and metabolic imbalances.
+                                </p>
+                            </div>
+                            <div class="card-footer-action">
+                                <a href="https://www.hopkinsmedicine.org" target="_blank" class="btn-visit-link">
+                                    Read Article <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="edu-premium-card h-100 shadow-sm">
+                            <div class="card-icon-header apa-theme">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <div class="card-body-content">
+                                <h5>Academic Stress & Sleep Cycles</h5>
+                                <p class="institution-tag">American Psychological Association (APA)</p>
+                                <p class="edu-description">
+                                    High academic stress frequently sparks nighttime overthinking and anxiety regarding university assignments. Managing this cognitive load through structured evening writing, mindfulness practices, and disconnecting from homework stress before bed is essential to downregulate cortisol and secure timely rest.
+                                </p>
+                            </div>
+                            <div class="card-footer-action">
+                                <a href="https://www.apa.org" target="_blank" class="btn-visit-link">
+                                    Read Article <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="edu-premium-card h-100 shadow-sm">
+                            <div class="card-icon-header cdc-theme">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <div class="card-body-content">
+                                <h5>Practical Guide to Sleep Hygiene</h5>
+                                <p class="institution-tag">Centers for Disease Control (CDC)</p>
+                                <p class="edu-description">
+                                    Practicing proper sleep hygiene involves setting up an ideal physical sleep sanctuary. Experts recommend cooling your room temperature down, eliminating all stray sources of ambient light, removing disruptive electronic devices from the bed, and maintaining a strict, unchanging sleep-wake schedule.
+                                </p>
+                            </div>
+                            <div class="card-footer-action">
+                                <a href="https://www.cdc.gov/sleep" target="_blank" class="btn-visit-link">
+                                    Read Article <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sleep-matrix-container mt-5 animate__animated animate__fadeIn">
+                        
+                        <div class="matrix-header text-center mb-5">
+                            <h4 class="matrix-title">
+                                <span class="curve-text-accent">Optimizing Your Daily Routine</span> <br>
+                                The 6 Pillars of Sleep Hygiene
+                            </h4>
+                            <div class="matrix-divider"></div>
+                        </div>
+
+                        <div class="row align-items-center">
+                            <div class="col-lg-4 col-md-12 text-end daytime-section">
+                                <h5 class="section-matrix-sub"><i class="fas fa-sun text-warning"></i> Daytime Routine</h5>
+                                
+                                <div class="matrix-item-left mb-4">
+                                    <div class="item-text">
+                                        <h6>1. Light Exposure</h6>
+                                        <p>Get bright natural sunlight for at least 30 minutes in the morning to lock your circadian rhythm.</p>
+                                    </div>
+                                    <div class="item-icon-orange"><i class="fas fa-lightbulb"></i></div>
+                                </div>
+
+                                <div class="matrix-item-left mb-4">
+                                    <div class="item-text">
+                                        <h6>2. Physical Exercise</h6>
+                                        <p>Stay active! 30 minutes of moderate workouts during the day dramatically deepens slow-wave sleep cycles.</p>
+                                    </div>
+                                    <div class="item-icon-orange"><i class="fas fa-running"></i></div>
+                                </div>
+
+                                <div class="matrix-item-left mb-4">
+                                    <div class="item-text">
+                                        <h6>3. Consistent Mealtimes</h6>
+                                        <p>Eat breakfast and lunch at structured times daily to synchronize peripheral biological core clocks.</p>
+                                    </div>
+                                    <div class="item-icon-orange"><i class="fas fa-utensils"></i></div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-12 text-center d-flex justify-content-center my-4">
+                                <div class="circular-shield-wrapper">
+                                    <div class="outer-glow-ring"></div>
+                                    <div class="spinning-dash-ring"></div>
+                                    <div class="inner-shield-body">
+                                        <div class="shield-logo-wrap">
+                                            <i class="fas fa-moon mb-2"></i>
+                                            <span>Be Your Best <br><strong>Slept Self</strong></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-12 text-start nighttime-section">
+                                <h5 class="section-matrix-sub"><i class="fas fa-moon text-info"></i> Nighttime Routine</h5>
+
+                                <div class="matrix-item-right mb-4">
+                                    <div class="item-icon-cyan"><i class="fas fa-ban"></i></div>
+                                    <div class="item-text">
+                                        <h6>4. Avoid Stimulants</h6>
+                                        <p>Cut off caffeine, heavy meals, and nicotine intake at least 4-6 hours before your target bedtime.</p>
+                                    </div>
+                                </div>
+
+                                <div class="matrix-item-right mb-4">
+                                    <div class="item-icon-cyan"><i class="fas fa-hourglass-half"></i></div>
+                                    <div class="item-text">
+                                        <h6>5. Wind-Down Routine</h6>
+                                        <p>Dedicate the last 1 hour of the day to reading or breathing exercises to lower neural stress markers.</p>
+                                    </div>
+                                </div>
+
+                                <div class="matrix-item-right mb-4">
+                                    <div class="item-icon-cyan"><i class="fas fa-snowflake"></i></div>
+                                    <div class="item-text">
+                                        <h6>6. Cool Environment</h6>
+                                        <p>Set your bedroom to a cool, pitch-black, and silent state to maximize automatic melatonin secretion.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                </div> 
+            </div>   
+        </div>       
+    </div>
+
+
+    <footer class="bg-black text-white py-5 border-top border-secondary">
+        <div class="container text-center">
+            <h5 class="text-info fw-bold mb-3">SleepGuard AI</h5>
+            <div class="mb-3">
+                <a href="javascript:void(0)" class="text-white text-decoration-none mx-2 footer-link" onclick="switchTab('home-tab')">Home</a> |
+                <a href="javascript:void(0)" class="text-white text-decoration-none mx-2 footer-link" onclick="switchTab('about-tab')">About</a> |
+                <a href="javascript:void(0)" class="text-white text-decoration-none mx-2 footer-link" onclick="switchTab('predict-tab')">Predict</a> |
+                <a href="javascript:void(0)" class="text-white text-decoration-none mx-2 footer-link" onclick="switchTab('edu-tab')">Education</a>
+            </div>
+            <p class="text-secondary small mb-0">
+                Contact: nelpisaragihgrng04@gmail.com | © 2026 SleepGuard AI. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Logika Splash Screen
+        setTimeout(() => {
+            const splash = document.getElementById('splash-screen');
+            if (splash) splash.classList.add('fade-out');
+        }, 3000);
+        
+        // Logika Pembuat Bintang Acak Otomatis
+        document.addEventListener('DOMContentLoaded', function() {
+            const starField = document.getElementById('star-field');
+            if (starField) {
+                const numberOfStars = 30;
+                for (let i = 0; i < numberOfStars; i++) {
+                    createStar(starField);
+                }
+            }
+        });
+
+        function createStar(container) {
+            const star = document.createElement('i');
+            star.classList.add('fas', 'fa-star', 'star-generator');
+
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const size = Math.random() * 4 + 2;
+            const delay = Math.random() * 2;
+
+            star.style.left = `${posX}%`;
+            star.style.top = `${posY}%`;
+            star.style.fontSize = `${size}px`;
+            star.style.animationDelay = `${delay}s`;
+
+            container.appendChild(star);
+        }
+
+        // Fungsi Perpindahan Tab via Footer
+        function switchTab(tabId) {
+            var triggerEl = document.getElementById(tabId);
+            if (triggerEl) {
+                var tab = new bootstrap.Tab(triggerEl);
+                tab.show();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+
+    <script>
+        // 1. Deteksi saat form dikirim (Submit)
+        const sleepForm = document.getElementById('sleepForm');
+        if (sleepForm) {
+            sleepForm.addEventListener('submit', function() {
+                // Simpan penanda ke penyimpanan lokal browser bahwa user sedang memproses prediksi
+                localStorage.setItem('redirect_to_predict', 'true');
+            });
+        }
+
+        // 2. Jalankan logika saat halaman selesai dimuat ulang (Page Load)
+        document.addEventListener("DOMContentLoaded", function () {
+            if (localStorage.getItem('redirect_to_predict') === 'true') {
+                
+                // A. Sembunyikan Splash Screen secara instan jika ada di sistemmu
+                const splashScreen = document.getElementById('splash-screen') || document.querySelector('.splash-container');
+                if (splashScreen) {
+                    splashScreen.style.display = 'none'; 
+                    splashScreen.style.opacity = '0';
+                }
+
+                // B. Paksa Bootstrap membuka Tab Predict secara otomatis
+                const predictTabButton = document.querySelector('[data-bs-target="#predict"]') || 
+                                        document.getElementById('predict-tab') ||
+                                        document.querySelector('a[href="#predict"]');
+                
+                if (predictTabButton) {
+                    predictTabButton.click();
+                } else {
+                    // Alternatif manual jika pemicu Bootstrap tidak merespons klik alternatif
+                    document.querySelectorAll('.tab-pane').forEach(tab => tab.classList.remove('show', 'active'));
+                    document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+                    
+                    const predictPane = document.getElementById('predict');
+                    if (predictPane) predictPane.classList.add('show', 'active');
+                }
+
+                // C. Hapus penanda agar tidak terus menerus terkunci di tab ini saat refresh manual biasa
+                localStorage.removeItem('redirect_to_predict');
+
+                // D. Gulir layar otomatis langsung menuju kotak hasil prediksi
+                const resultAnchor = document.getElementById('resultAnchor');
+                if (resultAnchor) {
+                    setTimeout(() => {
+                        resultAnchor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 400);
+                }
+            }
+        });
+    </script>   
+</body>
+</html>
