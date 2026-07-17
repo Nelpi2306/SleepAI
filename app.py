@@ -85,12 +85,13 @@
 # if __name__ == "__main__":
 #     app.run(host='0.0.0.0', port=5000, debug=True)
 
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 import joblib
 import pandas as pd
 import numpy as np
 
-app = Flask(__name__) # Variabel ini HARUS bernama 'app' agar Docker/Gunicorn tidak error
+app = Flask(__name__)
+app.secret_key = 'kuncirahasiaskripsikamu'
 
 # 1. Load Model (Pastikan file .pkl ini berada di folder yang sama dengan app.py)
 model = joblib.load('model_random_forest_tidur.pkl')
@@ -103,7 +104,8 @@ mapping_occ = {'Student': 0, 'Doctor': 1, 'Nurse': 2, 'Engineer': 3, 'Teacher': 
 
 @app.route('/')
 def home():
-    return render_template('index.html', prediction_text=None)
+    hasil = session.pop('prediction_text', None)
+    return render_template('index.html', prediction_text=hasil)
 
 @app.route('/predict', methods=['POST'])
 def predict():
@@ -166,8 +168,9 @@ def predict():
         label_map = {0: 'BAD', 1: 'ENOUGH', 2: 'GOOD'}
         hasil = label_map[prediction]
 
-        # Mengembalikan teks hasil prediksi dalam Bahasa Inggris sesuai kebutuhan interfacemu
-        return render_template('index.html', prediction_text=hasil)
+        from flask import session, redirect, url_for  
+        session['prediction_text'] = hasil
+        return redirect(url_for('home'))
 
     except Exception as e:
         return render_template('index.html', prediction_text=f'Error: {str(e)}')
